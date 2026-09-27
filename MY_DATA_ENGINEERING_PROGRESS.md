@@ -1,14 +1,14 @@
 # My Data Engineering Learning State
 
 ## Current Week
-* **Primary topic:** PySpark (Fundamentals to Advanced)
-* **Secondary topic:** SQL (Intermediate)
-* **Practical exercise:** Small PySpark Architecture Lab
-* **SQL problems:** TBD
-* **PySpark exercise:** Core architecture, execution plans, and joins
-* **Interview questions:** Paused for learning
+* **Primary topic:** SQL (Intermediate & Advanced)
+* **Secondary topic:** Data Modeling (Dimensional Modeling)
+* **Practical exercise:** Window Functions & CTEs
+* **SQL problems:** Diagnostic & Interview Prep
+* **PySpark exercise:** COMPLETED (Fundamentals & Tuning)
+* **Interview questions:** SQL Diagnostic Set
 * **System design exercise:** TBD
-* **Revision:** N/A
+* **Revision:** PySpark Master Guide
 
 ## Biggest Current Gaps
 *Pending initial diagnostic assessment to populate these.*
@@ -25,8 +25,8 @@
 | 2. Python | Fundamentals | 4 | Resume, Projects (AI, rolespot) | Med | 6 | - | Never | Diagnostic Qs |
 | 2. Python | DE Specific (boto3, pandas) | 2 | Resume exposure | Low | 6 | - | Never | Diagnostic Qs |
 | 3. Data Modeling | Star Schema, SCD | 2 | Resume (Bronze/Silver/Gold) | Low | 5 | - | Never | Diagnostic Qs |
-| 4. PySpark | Fundamentals & DF API | 4 | Understood DAG & Lazy Eval | Med | 6 | Minor | 2026-09-26 | Learn Execution Hierarchy |
-| 4. PySpark | Advanced & Perf Tuning | 2 | Understood Wide Transforms | Low | 6 | Major | 2026-09-26 | Learn Execution Hierarchy |
+| 4. PySpark | Fundamentals & DF API | 5 | Mastered DAG, Hierarchy, Joins | High | 6 | Minor | 2026-09-27 | Practical Project |
+| 4. PySpark | Advanced & Perf Tuning | 5 | Mastered SMJ, Skew, Caching | High | 6 | Minor | 2026-09-27 | Practical Project |
 | 5. Storage | Formats (Parquet, Delta) | 3 | Resume (Delta Lake) | Low | 5 | - | Never | Diagnostic Qs |
 | 6. Lakehouse | Medallion Arch | 3 | Resume | Med | 6 | - | Never | Diagnostic Qs |
 | 7. ETL/Pipelines| Batch, Incremental | 3 | Resume (Pipelines) | Med | 6 | - | Never | Diagnostic Qs |
