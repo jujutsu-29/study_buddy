@@ -1,79 +1,39 @@
-# Go + AI Interview & OA Preparation Roadmap
+# Swiggy Interview Preparation (Go + AI)
 
-This roadmap is designed specifically for your Swiggy OA and future technical interviews, prioritizing practical implementation, concurrency, and AI integration over academic compiler details.
+Since the OA is done, our goal is **Interview Readiness** and **Real-World Engineering**. Swiggy heavily relies on high-throughput microservices (Go) and ML models for ETA, search, and recommendations. 
 
-## 1. GO FUNDAMENTALS — P0
-- Go syntax, variables, constants, primitive types, type inference, type conversions
-- Arrays, slices, maps, strings, structs, pointers
-- Functions, multiple return values, variadic functions, closures
-- `defer`, `panic`, `recover`
-- Packages, imports, visibility (exported vs unexported identifiers), `init`
-- Zero values, `nil`
-- *Focus*: Syntax differences between Go and Python/Node.js, common gotchas.
+## Interview Rounds to Prepare For
+1. **Machine Coding / LLD (Go):** Writing clean, concurrent, and bug-free Go code. (e.g., Design a Rate Limiter, In-Memory Cache, or Task Scheduler).
+2. **System Design (HLD):** Designing scalable systems (e.g., Food Delivery Tracking, Surge Pricing) and integrating AI safely without breaking low-latency SLAs.
+3. **AI / GenAI Deep Dive:** Embeddings, RAG, managing LLM context, handling AI timeouts.
 
-## 2. GO INTERFACES & TYPES — P0
-- Interfaces, implicit interface implementation, empty interface (`any`)
-- Type assertions, type switches
-- Embedding, struct composition
-- Methods, pointer receivers, value receivers, method sets
-- *Focus*: Tricky OA-style questions involving type assertions and receiver types.
+---
 
-## 3. GO CONCURRENCY — P0 (Extremely Important)
-- Goroutines, channels (buffered/unbuffered)
-- Send / receive, channel direction, closing channels, `range` over channels, `select`
-- `sync.WaitGroup`, `sync.Mutex`, `sync.RWMutex`, atomic operations
-- Race conditions, deadlocks, goroutine leaks
-- Worker pools, fan-in, fan-out, producer-consumer patterns
-- *Focus*: Code-output prediction, debugging deadlocks, identifying race conditions.
+## Step-by-Step Learning Roadmap
 
-## 4. GO ERROR HANDLING — P0
-- `error`, `errors.New`, `fmt.Errorf`, `%w`
-- `errors.Is`, `errors.As`, wrapping errors, sentinel errors, custom errors
-- Panic vs error
-- *Focus*: Practical error-handling in Go APIs.
+### Phase 1: Go Language Foundations (We are here)
+- Variables, Types, and Structs
+- Arrays vs Slices (Memory Model)
+- Maps and Iteration
+- Pointers (Demystified)
 
-## 5. GO DATA STRUCTURES & ALGORITHMS — P0
-- Assess Go implementation ability (leveraging your 700+ LC background).
-- Arrays, strings, hash maps, stacks, queues, linked lists, trees, heaps, graphs
-- BFS, DFS, binary search, recursion, backtracking, greedy, dynamic programming
-- *Focus*: Go implementation speed, standard library usage.
+### Phase 2: Object-Oriented Patterns in Go
+- Interfaces (Implicit implementation)
+- Struct Embedding (Go's version of inheritance)
+- Methods and Receivers (Value vs Pointer)
 
-## 6. GO STANDARD LIBRARY — P0/P1
-- `fmt`, `strings`, `strconv`, `sort`, `slices`, `maps`, `container/heap`, `container/list`
-- `math`, `time`, `os`, `io`, `bufio`, `encoding/json`, `regexp`, `sync`, `context`
-- *Focus*: Essential packages for fast OA coding.
+### Phase 3: Swiggy's Bread & Butter — Concurrency
+- Goroutines (vs Node.js Event Loop)
+- Channels (Buffered vs Unbuffered)
+- Mutexes and WaitGroups
+- Context (Crucial for API timeouts)
 
-## 7. GO HTTP / BACKEND — P1
-- HTTP fundamentals, `net/http`, HTTP handlers, requests/responses
-- REST APIs, middleware, context, timeouts, cancellation, HTTP clients
-- *Focus*: Differences from Node.js/Express, Go `context` mastery.
+### Phase 4: Machine Coding Prep
+- Writing modular Go code
+- Error Handling and Custom Errors
+- Unit Testing in Go
 
-## 8. GO MEMORY & INTERNALS — P1
-- Stack vs heap, escape analysis, garbage collection
-- Value vs reference semantics, slice internals (length vs capacity, append behavior)
-- Map internals, shallow vs deep copy
-- *Focus*: OA-relevant internals (like slice append behavior).
-
-## 9. DATABASES WITH GO — P1
-- SQL from Go, connection pools, transactions, prepared statements
-- PostgreSQL, context cancellation, ORM concepts vs standard library.
-
-## 10. AI FUNDAMENTALS — P0/P1
-- ML fundamentals, embeddings, vector databases, semantic search
-- Transformers, LLMs, prompting, RAG, chunking, retrieval, reranking
-- Hallucination, context windows, temperature, token usage
-- *Focus*: Validating your LangChain/RAG background and solidifying concepts.
-
-## 11. AI + BACKEND / GO — P1
-- Practical architecture (Go API -> Auth -> Embedding -> Vector DB -> Retrieval -> LLM)
-- Sync vs async AI requests, retries, rate limiting, streaming, observability
-- *Focus*: Systems design applied to AI services.
-
-## 12. TESTING & PROJECT STRUCTURE — P1/P2
-- Go testing, table-driven tests, benchmarks, mocks, race detector
-- Modules, `go.mod`, dependency management, build/run commands.
-
-## 13. SYSTEM DESIGN — P1
-- Scalable APIs, job queues, worker pools, rate limiters, caching
-- AI inference systems, RAG systems, event-driven systems
-- *Focus*: Scale, reliability, cost, tradeoffs.
+### Phase 5: AI & System Design Integration
+- Wrapping LLM calls in Go APIs
+- Vector DB integrations
+- Fallbacks, caching, and rate-limiting AI requests

@@ -1,19 +1,10 @@
-# 🔥 Current Focus
+# 🔥 Current Focus: Swiggy Interview Prep
 
-## Priority 1
-**Diagnostic Assessment**
-- Understand exact Go starting point
-- Validate AI background
+## Current Topic: Go Basics - Arrays & Slices
+We are starting from the ground up to build a mental model of how Go handles memory, which is the most common stumbling block for Python/JS developers.
 
-## Priority 2
-**Go Fundamentals & Slice/Map Internals**
-- Critical for OA coding
-
-## Priority 3
-**Go Concurrency (Goroutines & Channels)**
-- Common in tricky OA MCQs and advanced problems
-
-### Today's Tasks
-- [ ] Quiz: Diagnostic Question 1 (Go Fundamentals)
-- [ ] Quiz: Diagnostic Question 2 (Slices/Pointers)
-- [ ] Code: Write first Go function based on diagnostic feedback
+### Action Items
+- [ ] Understand Arrays (Fixed)
+- [ ] Understand Slices (Dynamic Windows)
+- [ ] Understand Pointers vs Value types
+- [ ] Write first Go program implementing these concepts
