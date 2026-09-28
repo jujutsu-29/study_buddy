@@ -1,10 +1,10 @@
 # 🔥 Current Focus: Swiggy Interview Prep
 
-## Current Topic: Go Basics - Arrays & Slices
-We are starting from the ground up to build a mental model of how Go handles memory, which is the most common stumbling block for Python/JS developers.
+## Current Topic: Machine Coding Prep (Phase 4)
+The theory is complete. Now we focus on pure execution, writing production-grade Go code, and organizing it properly.
 
 ### Action Items
-- [ ] Understand Arrays (Fixed)
-- [ ] Understand Slices (Dynamic Windows)
-- [ ] Understand Pointers vs Value types
-- [ ] Write first Go program implementing these concepts
+- [ ] Understand Go project structure (Packages & Modules)
+- [ ] Write a small HTTP Server (e.g., using standard library or Gin)
+- [ ] Implement Error Handling and Custom Errors
+- [ ] Write a Unit Test for our code
