@@ -1,14 +1,63 @@
-# Swiggy ASDE I - DSA Interview Sheet (Go Edition)
+# Swiggy ASDE I - The "Bulletproof" DSA Sheet (Go Edition)
 
-Based on Swiggy's interview trends over the past year, they focus heavily on problems that map to real-world logistics, routing, and real-time data processing. 
+This sheet combines the exact data scraped from Swiggy's recent interviews (via your GitHub dataset) WITH the classic logistics/delivery problems Swiggy is infamous for asking.
 
-Since you are coding in **Go**, you need to be prepared for Go's lack of built-in syntactical sugar (like Python's `heapq` or `set`).
+---
+
+## 🚨 Section 1: Swiggy's Last 6 Months (The Goldmine CSV)
+These are the questions active in Swiggy's current interview rotation.
+
+- [ ] **Count Days Without Meetings** (Medium) - *Intervals / Sorting (Driver Shifts pattern)*
+- [ ] **Maximize Area of Square Hole in Grid** (Medium) - *Sorting / Arrays*
+- [ ] **Design Twitter** (Medium) - *LLD / OOP / Min-Heap (This tests everything!)*
+- [ ] **Count Good Meals** (Medium) - *Advanced Hash Map (Powers of 2 Two Sum)*
+- [ ] **Edit Distance** (Medium) - *2D Dynamic Programming*
+- [ ] **Unique Binary Search Trees** (Medium) - *DP / Math (Catalan Numbers)*
+- [ ] **Best Time to Buy and Sell Stock** (Easy) - *Arrays / State Tracking*
+
+---
+
+## 🏆 Section 2: Swiggy's All-Time Highest Frequency (The CSV)
+These appear consistently across all Swiggy technical rounds.
+
+- [ ] **Maximum Profit in Job Scheduling** (Hard) - *DP + Binary Search*
+- [ ] **Subarray Sum Equals K** (Medium) - *Prefix Sum + Hash Map*
+- [ ] **Next Greater Element I & Daily Temperatures** - *Monotonic Stacks*
+- [ ] **First Missing Positive** (Hard) - *Cyclic Sort / O(1) Space trick*
+- [ ] **Sort Colors** (Medium) - *Dutch National Flag Algorithm*
+- [ ] **Minimum Value to Get Positive Step by Step Sum** (Easy)
+- [ ] **Median of Two Sorted Arrays** (Hard) - *Binary Search*
+
+---
+
+## 🚚 Section 3: Delivery Domain Classics (System & Logistics)
+These are the staple questions for companies like Swiggy, Uber, and Doordash because they map perfectly to food delivery systems.
+
+### 1. Graphs & Routing (Delivery Zones & ETA)
+- [ ] **Rotting Oranges** (Grid BFS) - *Think: spreading a surge price or delivery delay.*
+- [x] **Number of Islands** (Grid DFS/BFS) - *Completed!*
+- [ ] **Course Schedule I & II** (Topological Sort) - *Think: task/order dependency resolution.*
+- [ ] **Network Delay Time** (Dijkstra's Algorithm) - *Think: calculating ETA for an order.*
+
+### 2. Heaps & Priority Queues (Location / Ranking)
+- [x] **K Closest Points to Origin** - *Completed!*
+- [ ] **Top K Frequent Elements** - *Think: trending restaurants.*
+- [ ] **Find Median from Data Stream** - *Think: calculating rolling average delivery times.*
+
+### 3. Machine Coding / LLD (The Hybrid Round)
+Swiggy frequently blends DSA with Machine Coding (LLD) in their first interview round.
+- [ ] **Design LRU Cache** - *Crucial for caching restaurant menus.*
+- [x] **Design a Rate Limiter** *(Completed in LLD practice!)*
+- [ ] **Implement Trie (Prefix Tree)** - *Think: restaurant search auto-complete.*
+
+### 4. Sliding Window & Intervals (Stream Processing)
+- [ ] **Longest Substring Without Repeating Characters**
+- [ ] **Merge Intervals** - *Think: calculating overlapping driver shifts or delivery slots.*
+- [ ] **Trapping Rain Water**
 
 ---
 
 ## 🛑 Essential Go DSA Patterns to Memorize
-
-Before solving these, ensure you know how to implement these rapidly in Go:
 
 1. **Queue (for BFS):** 
    ```go
@@ -20,51 +69,6 @@ Before solving these, ensure you know how to implement these rapidly in Go:
    q = append(q, newNode)
    ```
 2. **Set (Go doesn't have one):** 
-   Use `map[int]bool` or `map[int]struct{}` (more memory efficient).
-3. **Min/Max Heap:** 
-   You MUST memorize how to implement `heap.Interface` (`Len`, `Less`, `Swap`, `Push`, `Pop`). Swiggy asks K-closest problems frequently.
-
----
-
-## 🔥 Top Swiggy Problem Categories
-
-### 1. Graphs & Routing (Highest Priority)
-Swiggy is a delivery company. Graph traversals, shortest path, and grid matrices are their most asked topics.
-- [ ] **Rotting Oranges** (Grid BFS) - *Think: spreading a surge price or delivery delay.*
-- [x] **Number of Islands** (Grid DFS/BFS) - *Think: mapping delivery zones.*
-- [ ] **Word Ladder** (BFS Shortest Path)
-- [ ] **Course Schedule I & II** (Topological Sort) - *Think: task/order dependency resolution.*
-- [ ] **Network Delay Time** (Dijkstra's Algorithm) - *Think: calculating ETA for an order.*
-
-### 2. Heaps & Priority Queues
-Used for location-based searching and ranking.
-- [x] **K Closest Points to Origin** - *Think: finding nearest delivery executives to a restaurant.*
-- [ ] **Top K Frequent Elements** - *Think: trending restaurants.*
-- [ ] **Merge K Sorted Lists**
-- [ ] **Find Median from Data Stream** - *Think: calculating rolling average delivery times.*
-
-### 3. Design Data Structures (LLD / DSA Hybrid)
-Swiggy frequently blends DSA with Machine Coding (LLD) in their first interview round.
-- [ ] **Design LRU Cache** *(Crucial for LLD!)*
-- [ ] **Design LFU Cache** - *Harder variant.*
-- [x] **Design a Rate Limiter** *(Completed in LLD practice!)*
-- [ ] **Implement Trie (Prefix Tree)** - *Think: restaurant search auto-complete.*
-
-### 4. Sliding Window & Two Pointers
-Used for stream processing and arrays.
-- [ ] **Longest Substring Without Repeating Characters**
-- [ ] **Minimum Window Substring**
-- [ ] **Merge Intervals** - *Think: calculating overlapping driver shifts or delivery slots.*
-- [ ] **Trapping Rain Water**
-
-### 5. Dynamic Programming (Medium/Hard)
-- [ ] **Coin Change** - *Think: order discounting combinations.*
-- [ ] **Longest Increasing Subsequence**
-- [ ] **Word Break**
-
----
-
-## 🎯 Action Plan
-1. Do not relearn the theory (You are already a LeetCode Knight).
-2. For the next 3 days, solve **1 problem from each category above ONLY in Go**.
-3. Focus heavily on implementing `container/heap` and custom `struct` sorting in Go, as these slow down Python/C++ devs in Go interviews.
+   Use `map[int]struct{}` (more memory efficient).
+3. **Min/Max Heap (`container/heap`):** 
+   Crucial for **Design Twitter**, **Job Scheduling**, and **K Closest**.
