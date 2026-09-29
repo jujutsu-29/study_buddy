@@ -1,3 +1,3 @@
-module swiggy_cache
+module company_cache
 
 go 1.22
