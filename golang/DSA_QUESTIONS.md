@@ -13,7 +13,7 @@ These are the questions active in Swiggy's current interview rotation.
 - [ ] **Count Good Meals** (Medium) - *Advanced Hash Map (Powers of 2 Two Sum)*
 - [ ] **Edit Distance** (Medium) - *2D Dynamic Programming*
 - [ ] **Unique Binary Search Trees** (Medium) - *DP / Math (Catalan Numbers)*
-- [ ] **Best Time to Buy and Sell Stock** (Easy) - *Arrays / State Tracking*
+- [x] **Best Time to Buy and Sell Stock** (Easy) - *Arrays / State Tracking*
 
 ---
 
@@ -22,10 +22,10 @@ These appear consistently across all Swiggy technical rounds.
 
 - [ ] **Maximum Profit in Job Scheduling** (Hard) - *DP + Binary Search*
 - [ ] **Subarray Sum Equals K** (Medium) - *Prefix Sum + Hash Map*
-- [ ] **Next Greater Element I & Daily Temperatures** - *Monotonic Stacks*
+- [x] **Next Greater Element I & Daily Temperatures** - *Monotonic Stacks*
 - [ ] **First Missing Positive** (Hard) - *Cyclic Sort / O(1) Space trick*
-- [ ] **Sort Colors** (Medium) - *Dutch National Flag Algorithm*
-- [ ] **Minimum Value to Get Positive Step by Step Sum** (Easy)
+- [x] **Sort Colors** (Medium) - *Dutch National Flag Algorithm*
+- [x] **Minimum Value to Get Positive Step by Step Sum** (Easy)
 - [ ] **Median of Two Sorted Arrays** (Hard) - *Binary Search*
 
 ---
