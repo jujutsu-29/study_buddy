@@ -1,6 +1,7 @@
 package cache
 
 import (
+	"errors"
 	"sync"
 	"time"
 )
@@ -31,7 +32,7 @@ func (c *Cache) SetValue(key string, value string, ttl time.Duration) {
 	defer c.mu.Unlock() //why not defer if i am wrong, or why defer if i am write tell me
 }
 
-func (c *Cache) GetValue(key string) (string, bool) {
+func (c *Cache) GetValue(key string) (string, error) {
 	c.mu.RLock() //so do you mean, if there is RLock, other worker cannot write here, and if they cannot write here, system won't crash and that is reason, we are locking here
 
 	defer c.mu.RUnlock() //is there an issue if i write it after return statement? will it ever reach to compiler as function has returned
@@ -39,16 +40,16 @@ func (c *Cache) GetValue(key string) (string, bool) {
 	val, exists := c.cache[key]
 
 	if !exists {
-		return "", false
+		return "", errors.New("key not found")
 	}
 
 	expired := time.Now().After(val.expiresAt)
 
 	if expired {
-		return "", false
+		return "", errors.New("key expired")
 	}
 
-	return val.value, exists
+	return val.value, nil
 }
 
 func (c *Cache) StartGarbageCollector() {

@@ -12,10 +12,10 @@ var myCache *cache.Cache
 func handleGet(w http.ResponseWriter, r *http.Request) {
 	key := r.URL.Query().Get("key")
 
-	value, exists := myCache.GetValue(key)
+	value, err := myCache.GetValue(key)
 
-	if !exists {
-		http.Error(w, "Key not found or expired", http.StatusNotFound)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusNotFound)
 		return
 	}
 	fmt.Fprintf(w, "Value: %s", value)
@@ -43,8 +43,8 @@ func main() {
 	myCache.SetValue("restaurant_1", "Pizza Menu", 3*time.Second)
 
 	// 2. Read it immediately
-	val, exists := myCache.GetValue("restaurant_1")
-	if exists {
+	val, err := myCache.GetValue("restaurant_1")
+	if err == nil {
 		fmt.Printf("✅ READ SUCCESS: Got '%s'\n", val)
 	} else {
 		fmt.Println("❌ READ FAILED: Key not found or expired")
@@ -56,8 +56,8 @@ func main() {
 
 	// 4. Try reading it again!
 	fmt.Println("\n🔄 Attempting to read 'restaurant_1' again...")
-	val, exists = myCache.GetValue("restaurant_1")
-	if exists {
+	val, err = myCache.GetValue("restaurant_1")
+	if err == nil {
 		fmt.Printf("✅ READ SUCCESS: Got '%s'\n", val)
 	} else {
 		fmt.Println("❌ READ FAILED: Key not found or expired (Lazy Eviction worked!)")
