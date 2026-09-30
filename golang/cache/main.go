@@ -3,14 +3,39 @@ package main
 import (
 	"company_cache/cache"
 	"fmt"
+	"net/http"
 	"time"
 )
+
+var myCache *cache.Cache
+
+func handleGet(w http.ResponseWriter, r *http.Request) {
+	key := r.URL.Query().Get("key")
+
+	value, exists := myCache.GetValue(key)
+
+	if !exists {
+		http.Error(w, "Key not found or expired", http.StatusNotFound)
+		return
+	}
+	fmt.Fprintf(w, "Value: %s", value)
+}
+
+func handleSet(w http.ResponseWriter, r *http.Request) {
+	key := r.URL.Query().Get("key")
+	value := r.URL.Query().Get("value")
+
+	myCache.SetValue(key, value, 10*time.Second) // Set a TTL of 10 seconds for demonstration
+
+	w.WriteHeader(http.StatusOK)
+	fmt.Fprint(w, "Value set successfully")
+}
 
 func main() {
 	fmt.Println("🚀 Starting In-Memory Cache Simulation...")
 
 	// Initialize our Cache
-	myCache := cache.NewCache()
+	myCache = cache.NewCache()
 	myCache.StartGarbageCollector()
 
 	// 1. Set a value with a 3-second TTL
@@ -37,4 +62,10 @@ func main() {
 	} else {
 		fmt.Println("❌ READ FAILED: Key not found or expired (Lazy Eviction worked!)")
 	}
+
+	http.HandleFunc("/get", handleGet)
+	http.HandleFunc("/set", handleSet)
+
+	fmt.Println("Server running on port 8080....")
+	http.ListenAndServe(":8080", nil)
 }
