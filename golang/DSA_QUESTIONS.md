@@ -21,7 +21,7 @@ These are the questions active in Swiggy's current interview rotation.
 These appear consistently across all Swiggy technical rounds.
 
 - [ ] **Maximum Profit in Job Scheduling** (Hard) - *DP + Binary Search*
-- [ ] **Subarray Sum Equals K** (Medium) - *Prefix Sum + Hash Map*
+- [x] **Subarray Sum Equals K** (Medium) - *Prefix Sum + Hash Map*
 - [x] **Next Greater Element I & Daily Temperatures** - *Monotonic Stacks*
 - [ ] **First Missing Positive** (Hard) - *Cyclic Sort / O(1) Space trick*
 - [x] **Sort Colors** (Medium) - *Dutch National Flag Algorithm*
@@ -36,8 +36,9 @@ These are the staple questions for companies like Swiggy, Uber, and Doordash bec
 ### 1. Graphs & Routing (Delivery Zones & ETA)
 - [ ] **Rotting Oranges** (Grid BFS) - *Think: spreading a surge price or delivery delay.*
 - [x] **Number of Islands** (Grid DFS/BFS) - *Completed!*
-- [ ] **Course Schedule I & II** (Topological Sort) - *Think: task/order dependency resolution.*
-- [ ] **Network Delay Time** (Dijkstra's Algorithm) - *Think: calculating ETA for an order.*
+- [x] **Course Schedule I** (Topological Sort - Cycle Detection)
+- [ ] **Course Schedule II** (Topological Sort - Returning the Path)
+- [x] **Network Delay Time** (Dijkstra's Algorithm) - *Think: calculating ETA for an order.*
 
 ### 2. Heaps & Priority Queues (Location / Ranking)
 - [x] **K Closest Points to Origin** - *Completed!*
