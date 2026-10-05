@@ -33,3 +33,17 @@ These are advanced system design/machine coding problems queued up for future pr
 - [ ] **Design E-Commerce Shopping Cart** (Asked in Swiggy 7 months ago)
 - [ ] **Design Spotify-like Shared Playlist System** (Users can upvote/downvote songs. Asked in Amazon SDE New Grad USA)
 - [ ] **Design CloudWatch-like System** (Log aggregation and metrics. Asked in Amazon SDE New Grad USA)
+## 🔮 Future DSA Topics to Conquer (Blind 75 / Striver SDE Sheet)
+To ensure zero blind spots, we will pull core patterns from the Blind 75 / LeetCode 75 lists, specifically targeting your weakest areas.
+
+- [x] **Contiguous Subarrays (The Core Phobia)**
+  - [x] *Subarray Sum Equals K* (Prefix Sum)
+  - [x] *Maximum Subarray* (Kadane's Algorithm)
+- [ ] **Dynamic Programming (Blind 75 Core)**
+  - *1D DP / Knapsack:* [x] Climbing Stairs, [x] Coin Change, [x] Coin Change II, [x] Word Break, [ ] Word Break II, [ ] LIS
+  - *2D DP:* Edit Distance, Longest Common Subsequence
+- [ ] **Linked Lists (Blind 75 Core)**
+  - *Pointers & Reversals:* [x] Reverse Linked List, [x] Merge Two Sorted Lists, [x] Reorder List, [ ] Linked List Cycle
+- [ ] **Sliding Window (Blind 75 Core)**
+  - *Longest Repeating Character Replacement*
+  - *Minimum Window Substring*
