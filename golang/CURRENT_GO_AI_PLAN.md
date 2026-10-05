@@ -27,3 +27,9 @@ We are specifically targeting patterns that cause "blanking" or fear.
   - *Kadane's Algorithm* (Max/Min sub-segments)
 - [ ] **Dynamic Programming vs Recursion**
   - Recognizing overlapping subproblems vs pure graph traversal.
+
+## 🛠️ Future LLD Machine Coding Problems
+These are advanced system design/machine coding problems queued up for future practice:
+- [ ] **Design E-Commerce Shopping Cart** (Asked in Swiggy 7 months ago)
+- [ ] **Design Spotify-like Shared Playlist System** (Users can upvote/downvote songs. Asked in Amazon SDE New Grad USA)
+- [ ] **Design CloudWatch-like System** (Log aggregation and metrics. Asked in Amazon SDE New Grad USA)
