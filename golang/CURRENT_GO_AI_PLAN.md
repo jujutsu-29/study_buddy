@@ -19,6 +19,20 @@ You are a LeetCode Knight in Python/JS. Your biggest risk is fumbling Go's verbo
 - [x] Master Stack Operations in Go (Daily Temperatures)
 - [ ] Practice remaining Swiggy Graph/Heap questions in Go.
 
+## 🔮 Future DSA Topics to Conquer (The "Phobia" List)
+We are specifically targeting patterns that cause "blanking" or fear.
+- [ ] **Contiguous Subarrays (Identifying the Pattern)**
+  - *Sliding Window* (When numbers are strictly positive)
+  - *Prefix Sum + Hash Map* (When negative numbers exist)
+  - *Kadane's Algorithm* (Max/Min sub-segments)
+- [ ] **Dynamic Programming vs Recursion**
+  - Recognizing overlapping subproblems vs pure graph traversal.
+
+## 🛠️ Future LLD Machine Coding Problems
+These are advanced system design/machine coding problems queued up for future practice:
+- [ ] **Design E-Commerce Shopping Cart** (Asked in Swiggy 7 months ago)
+- [ ] **Design Spotify-like Shared Playlist System** (Users can upvote/downvote songs. Asked in Amazon SDE New Grad USA)
+- [ ] **Design CloudWatch-like System** (Log aggregation and metrics. Asked in Amazon SDE New Grad USA)
 ## 🔮 Future DSA Topics to Conquer (Blind 75 / Striver SDE Sheet)
 To ensure zero blind spots, we will pull core patterns from the Blind 75 / LeetCode 75 lists, specifically targeting your weakest areas.
 
