@@ -30,6 +30,9 @@ To ensure zero blind spots, we will pull core patterns from the Blind 75 / LeetC
   - *2D DP:* Edit Distance, Longest Common Subsequence
 - [ ] **Linked Lists (Blind 75 Core)**
   - *Pointers & Reversals:* [x] Reverse Linked List, [x] Merge Two Sorted Lists, [x] Reorder List, [ ] Linked List Cycle
+- [ ] **Low-Level Design (Machine Coding)**
+  - [x] LRU Cache (Hash Map + Doubly Linked List)
+  - [ ] Design Twitter (OOP + Maps + Max-Heaps)
 - [ ] **Sliding Window (Blind 75 Core)**
   - *Longest Repeating Character Replacement*
   - *Minimum Window Substring*
