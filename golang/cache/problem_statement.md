@@ -1,22 +1,47 @@
-# Machine Coding: In-Memory Cache
+# Goal: Thread-Safe In-Memory Cache with TTL
 
-## Scenario
-The company requires a fast, in-memory Key-Value store to cache restaurant menus. This prevents the backend from overwhelming the primary database during high-traffic events.
+**Background Context:**
+You are tasked with building a high-performance in-memory caching system (similar to Redis, but inside the Go process). 
 
-## Requirements (Phase 1)
-*   **Core Functionality:** Needs to support `Set(key string, value string)` and `Get(key string) (string, bool)`.
-*   **Data Types:** String keys to String values.
-*   **Concurrency:** Must be safe for multiple Goroutines to read and write simultaneously without crashing or data races.
+The cache needs to store Key-Value pairs, but it must also support Time-To-Live (TTL) expiration, meaning the data should automatically delete itself after a certain amount of time.
 
-## Discussion Points & Architectural Decisions
+## Core Requirements
 
-### 1. Data Structure
-*   **Decision:** We will use a Go `map[string]string`. This provides O(1) time complexity for both data retrieval and insertion.
-*   **Trade-offs Discussed:** Because maps store data directly in RAM, if we never delete keys, the server will eventually run out of memory (OOM) and crash. In Phase 2, we must implement an Eviction Policy (like a TTL - Time To Live) to automatically delete old data and free up memory.
+1. **Set Value:** `SetValue(key string, value string, ttl time.Duration)`
+    - Store the value.
+    - Calculate and store the exact time this value should expire (`time.Now().Add(ttl)`).
+2. **Get Value:** `GetValue(key string) (string, error)`
+    - If the key does not exist, return an error.
+    - If the key exists, but the current time is *after* the expiration time, return an error (Lazy Eviction).
+    - Otherwise, return the value.
+3. **Concurrency:** The cache must handle thousands of concurrent reads and writes. Use `sync.RWMutex`.
+4. **Garbage Collection (Active Eviction):** Lazy eviction (checking expiration only when `GetValue` is called) is not enough. If a key is never requested again, it will sit in memory forever, causing a memory leak.
+    - Create a background Goroutine that runs an infinite loop.
+    - Every 10 seconds, it should lock the map, scan all keys, and delete the ones that have expired.
 
-### 2. Concurrency & Locking Strategy
-*   **The Threat:** Go maps are NOT concurrent-safe. If 10,000 Goroutines are reading the map, and even a single Goroutine writes to the map at the exact same millisecond, the Go runtime will detect a "Concurrent Map Read and Map Write" and instantly panic, crashing the entire server. 
-*   **Decision:** We MUST use a lock. However, because this is a Cache (reads happen 100x more often than writes), a standard `sync.Mutex` would be too slow, as it would force readers to wait in line. 
-*   **Optimization:** We will use `sync.RWMutex` (Read-Write Mutex). 
-    *   For `Get()`, we use `RLock()` (Read Lock), which allows millions of readers to read at the exact same time without blocking each other.
-    *   For `Set()`, we use `Lock()` (Write Lock), which blocks everyone for a split-second to safely write the data.
+## Architecture
+
+```go
+package cache
+
+import (
+	"sync"
+	"time"
+)
+
+type CacheItem struct {
+	value     string
+	expiresAt time.Time
+}
+
+type Cache struct {
+	cache map[string]CacheItem
+	mu    sync.RWMutex
+}
+
+func NewCache() *Cache {
+	return &Cache{
+		cache: make(map[string]CacheItem),
+	}
+}
+```
