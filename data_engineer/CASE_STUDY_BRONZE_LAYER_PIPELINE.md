@@ -1,5 +1,5 @@
 # Case Study: Bronze Layer Incremental Ingestion Pipeline
-## HummingBird Web Solutions — Microsoft Fabric Migration Project
+## Microsoft Fabric Migration Project
 
 ---
 
